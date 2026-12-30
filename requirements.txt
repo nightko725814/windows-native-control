@@ -1,0 +1,4 @@
+fastmcp==4.2.12
+mcp==2.4.1
+numpy==2.6.0
+Pillow==13.0.0

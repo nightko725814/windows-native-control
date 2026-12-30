@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows 原生控制"
+  short_description: "通过 Win32 控制指定窗口的鼠标键盘、识别控件并验证结果"
+  default_prompt: "使用 $windows-native-control，通过 Win32 原生输入在指定窗口执行我的操作并验证结果。"
