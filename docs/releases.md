@@ -1,30 +1,35 @@
-# 每次正式迭代如何发布
+# Publishing a release
 
-1. 在独立的公开工作树中只移入审查过的通用源代码。不要同步本地开发目录、历史记录、截图、命令输出或真实操作案例。
-2. 在 Windows 上运行 `tools/test_offline.py`、`tools/check_tools.py`、`tools/benchmark.py`，对改变的行为另做针对性验证。汇总结果要注明分母、环境、未验证项与失败样本；人工协助单列。
-3. 为每次正式迭代选一个从未使用的版本号，例如 `X.Y.Z` 或 `X.Y.Z-rN`。更新根目录 `VERSION`，新增 `releases/<版本号>.md`，按下方模板写作，并同步 README 中变化的功能与接口。
-4. 运行 `python tools/check_release.py`、`git diff --cached --check`，人工审阅全部待发布文件及提交信息。结构检查不能替代隐私审核。确认没有任何私人信息后，将版本和日志作为同一提交推到 main。
-5. [工作流](../.github/workflows/release.yml)在 main 上收到 VERSION 或版本日志变化时，检查内容并按提交 SHA 创建 `v<版本号>` 标签和 GitHub Release。发布内容只取对应的 Markdown，不上传本机文件；GitHub 源码包包含仓库中已提交的文件。逐次发布，核对 Release 正文和标签所指提交后再进行下一次。
+Write every public release title and all release notes **in English only**. The Markdown file in `releases/` is the source for the GitHub Release body. Do not maintain a separate translated changelog.
 
-自动化从推送公开提交开始，**不会监视电脑或自动同步本机改动**。若 Actions 被禁用或失败，核对版本和标签后从 main 手动运行工作流。已发布的版本不会被覆盖；修订请使用新版本。没有完成推送和线上核对，不得称为已发布。
+## Checklist
 
-## 日志模板
+1. Work in the public checkout. Bring in only reviewed, general-purpose code. Never copy a private development directory, task history, screenshots, terminal output, or real user interactions into this repository.
+2. On Windows, run `tools/test_offline.py`, `tools/check_tools.py`, and `tools/benchmark.py` with the project interpreter. Test changed behavior separately. Record the environment, denominators, failures, and untested areas. Report human assistance separately from independent agent results.
+3. Choose an unused `X.Y.Z` or `X.Y.Z-rN` version. Update `VERSION` and add `releases/<version>.md` using the English template below. Keep the [English README](../README.md) and [Simplified Chinese README](../README.zh-CN.md) in sync. The language switch belongs at the top of both files.
+4. Run `python tools/check_release.py` and `git diff --cached --check`. The checker validates the version, required English headings, and common privacy and language mistakes. It cannot certify English prose or detect every disclosure. Read the entire staged diff and commit message before pushing the version and notes together to `main`.
+5. The [workflow](../.github/workflows/release.yml) checks changes to `VERSION` or `releases/*.md` on `main`. For a new version it creates the tag `v<version>` at the pushed commit and uses the corresponding Markdown file as the release body. GitHub source archives contain all tracked files at the tag.
+6. Verify the public body against the reviewed file and the tag against the intended commit before announcing publication.
+
+The workflow starts on GitHub after a push. It does not monitor the local desktop or upload local changes. If a run fails, inspect the tag and release first, then retry the workflow from `main` if appropriate. Existing releases are skipped, not updated automatically. Never move an existing release tag.
+
+## Release note template
 
 ```markdown
-# Native Control X.Y.Z · 一句话概括
+# Native Control X.Y.Z · Short summary
 
-## 本版变化
-描述用户可见变化以及兼容性。
+## What's New
+Describe user-visible changes and compatibility.
 
-## 优势
-哪一步因此更容易、更可靠，证据是什么？
+## Strengths
+Explain what the design improves and which evidence supports that claim.
 
-## 验证结果
-范围、环境、分母、结果、失败和未测项；只用可公开的汇总。
+## Validation
+Give the environment, test scope, denominators, results, failures, and untested areas. Use public aggregates only.
 
-## 需要持续改进的地方
-仍会遇到的问题、当前边界、下次如何验证。
+## Areas for Continued Improvement
+Explain where the current behavior can fail and how to evaluate the next change.
 
-## 安装与升级
-依赖、配置迁移、回退与文档入口。
+## Installation and Upgrades
+Describe dependency changes, configuration migration, rollback, and links to setup instructions.
 ```

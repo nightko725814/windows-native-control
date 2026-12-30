@@ -1,6 +1,7 @@
-# 公开仓库的迭代约定
+# Public repository conventions
 
-- 每次正式迭代必须按 docs/releases.md 同步 VERSION、中文版本日志和受影响文档，推送后核对对应 GitHub Release。不得静默跳过日志。
-- 仅发布通用代码、合成样本与脱敏汇总。不得提交用户操作、私有路径、窗口内容、会话记录、截图、凭据或机器标识。提交前审阅暂存区，不批量同步本机工作区。
-- 使用「优势」与「需要持续改进的地方」两个标题。区分合成与真实、组件与端到端、已验证与待验证。人工完成不计作智能体成功。
-- 不自动开启桌面控制或真实输入测试，不替用户扩大授权。
+- Keep README.md in English by default. Link to README.zh-CN.md at the top and keep the two guides in sync.
+- Write all public release titles and notes in English only. Follow docs/releases.md for each formal iteration: update VERSION, add the corresponding release note, update affected docs, push, and verify the GitHub Release.
+- Use “Strengths” and “Areas for Continued Improvement” in English. Use “优势” and “需要持续改进的地方” in the Chinese README. Distinguish synthetic tests from live tasks, components from end-to-end results, and observed facts from pending checks. Never count a person's work as agent success.
+- Publish only general-purpose code, synthetic examples, and de-identified aggregate results. Never include user actions, private paths, window contents, session logs, screenshots, credentials, or machine identifiers. Inspect the staged diff instead of syncing a local workspace.
+- Never start desktop control or live input tests automatically. Do not broaden the user's authorization.

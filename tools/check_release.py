@@ -10,7 +10,17 @@ note = root / "releases" / f"{version}.md"
 if note.is_symlink() or not note.is_file():
     raise SystemExit("Missing public release note")
 body = note.read_text(encoding="utf-8")
-for title in ["本版变化", "优势", "验证结果", "需要持续改进的地方", "安装与升级"]:
+headings = (
+    "What's New",
+    "Strengths",
+    "Validation",
+    "Areas for Continued Improvement",
+    "Installation and Upgrades",
+)
+# Catch accidental untranslated text. Reviewers still check the English prose.
+if re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", body):
+    raise SystemExit("Write release notes in English only")
+for title in headings:
     if "## " + title not in body.splitlines():
         raise SystemExit("Required heading missing: " + title)
 if not body.startswith("# Native Control " + version + " "):
